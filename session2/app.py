@@ -1,14 +1,10 @@
-rom flask import Flask, redirect, render_template, request
+from flask import Flask, redirect, render_template, request
 
-app = Flask(_name_)
+app = Flask(__name__)
 messages = []
-
-
 @app.route("/")
 def home():
     return render_template("index.html", messages=messages)
-
-
 @app.route("/about")
 def about():
     return "<h1>About</h1><p>Made at Buildathon 2</p><a href='/'>Home</a>"
@@ -28,5 +24,5 @@ def sign():
     return redirect("/")
 
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     app.run(debug=True, port=8000)
